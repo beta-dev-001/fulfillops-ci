@@ -14,7 +14,7 @@ export function select(paths: string[]): Plan {
     if (path.startsWith('apps/api/')) enable('api', 'smoke');
     else if (path.startsWith('apps/worker/')) enable('worker', 'smoke');
     else if (path.startsWith('apps/dashboard/')) enable('dashboard', 'smoke');
-    else if (path.startsWith('packages/')) enable('core', 'smoke');
+    else if (path.startsWith('packages/')) enable(...groups);
     else enable(...groups);
   }
   return plan;
