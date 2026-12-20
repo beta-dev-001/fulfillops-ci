@@ -26,6 +26,9 @@ test('allows replenishment', () => assert.doesNotThrow(() => assertAdjustment(st
 test('allocates pending order', () => assert.doesNotThrow(() => assertOrderTransition('PENDING','ALLOCATED')));
 test('rejects shipment from pending', () => assert.throws(() => assertOrderTransition('PENDING','SHIPPED')));
 test('rejects cancel after shipping', () => assert.throws(() => assertOrderTransition('SHIPPED','CANCELLED')));
+test('fully reserved stock has zero availability', () => {
+  assert.equal(available({on_hand: 15, reserved:15}), 0);
+})
 test('exposes allowed transitions', () => assert.deepEqual(allowedOrderTransitions('ALLOCATED'),['SHIPPED','CANCELLED']));
 test('requires packing before dispatch', () => assert.throws(() => assertShipmentTransition('QUEUED','DISPATCHED')));
 test('allows delivery from dispatch', () => assert.doesNotThrow(() => assertShipmentTransition('DISPATCHED','DELIVERED')));
