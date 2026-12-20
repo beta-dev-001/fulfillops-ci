@@ -57,3 +57,5 @@ inventory. Receipt details are immutable audit payloads for the owning tenant.
 A repeat request with the same idempotency key and matching input returns the
 original receipt. The transfer event remains an internal outbox record; dashboard
 projection of the event is outside this release candidate.
+
+For CI troubleshooting, open the plan job to inspect changed paths and selected checks.
