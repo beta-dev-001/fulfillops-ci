@@ -115,3 +115,7 @@ test('receiving API creates and partially receives purchase order',async t=>{
   assert.equal(receipt.status,200);assert.equal(receipt.data.status,'PARTIAL');
   assert.equal((await call('/api/receiving','GET',undefined,'harbor-demo')).data.length,0);
 });
+test('reject zero page size', async t => {
+  const {call} = await setup(t);
+  assert.equal((await call('/api/orders?limit=0')).status, 400);
+})
