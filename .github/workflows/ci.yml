@@ -22,12 +22,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node --test scripts/ci/*.test.ts
       - id: impact
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node scripts/ci/plan.ts
   core:
     needs: plan
+    if: needs.plan.outputs.core == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +41,7 @@ jobs:
       - run: npm test -w @fulfillops/domain -w @fulfillops/storage -w @fulfillops/application
   api:
     needs: plan
+    if: needs.plan.outputs.api == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +52,7 @@ jobs:
       - run: npm run test:api
   worker:
     needs: plan
+    if: needs.plan.outputs.worker == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +63,7 @@ jobs:
       - run: npm run test:worker
   dashboard:
     needs: plan
+    if: needs.plan.outputs.dashboard == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -69,6 +74,7 @@ jobs:
       - run: npm test -w @fulfillops/dashboard
   smoke:
     needs: plan
+    if: needs.plan.outputs.smoke == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -79,6 +85,7 @@ jobs:
       - run: npm run smoke
   gate:
     name: CI gate
+    if: always()
     needs: [plan, core, api, worker, dashboard, smoke]
     runs-on: ubuntu-latest
     steps:
