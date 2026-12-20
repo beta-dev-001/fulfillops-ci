@@ -59,3 +59,4 @@ original receipt. The transfer event remains an internal outbox record; dashboar
 projection of the event is outside this release candidate.
 
 For CI troubleshooting, open the plan job to inspect changed paths and selected checks.
+The CI gate is the final pull-request check, unselected product jobs may be skipped
